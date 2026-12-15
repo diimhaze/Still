@@ -1,6 +1,14 @@
 ## Still 1.0.3
 - Build version code: 4.
+- Revo-style uninstaller: runs the app's own uninstaller with a progress bar, then scans for leftovers in Safe, Moderate or Advanced mode. Registry items and files/folders are reviewed in separate steps, and everything is backed up before it is deleted.
+- Still asks for administrator rights when it starts on Windows. Decline to keep running without the admin-only features.
+- Fix scan totals, exclusions and startup item classification; the updater writes its download to a fresh private temp file.
+- Clean `C:\Windows\Temp` even without administrator rights.
+- Monitor page no longer jumps every second; Temperatures and Network cards line up.
+- Center the window minimize, maximize and close icons in their buttons.
 - Make the macOS-style traffic lights and standard minimize, maximize and close controls mutually exclusive. Turning on macOS-style controls hides the standard controls; turning it off restores them.
+- Add `build.bat` for a one-click Windows build.
+- Thanks to [@0xsynix](https://github.com/0xsynix) for these changes.
 
 ## Still 1.0.2
 - Version code: 3.
