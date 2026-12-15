@@ -43,7 +43,7 @@ a:focus-visible { outline: 3px solid #8bc5ff; outline-offset: 4px; border-radius
   transition: padding-inline 340ms cubic-bezier(.23, 1, .32, 1);
 }
 .site-header::before { position: absolute; z-index: 0; inset: 0; border: 1px solid transparent; border-radius: 0; background: transparent; box-shadow: none; content: ""; pointer-events: none; transition: inset 340ms cubic-bezier(.23, 1, .32, 1), border-color 320ms cubic-bezier(.23, 1, .32, 1), border-radius 340ms cubic-bezier(.23, 1, .32, 1), background-color 320ms cubic-bezier(.23, 1, .32, 1), box-shadow 320ms cubic-bezier(.23, 1, .32, 1), backdrop-filter 320ms cubic-bezier(.23, 1, .32, 1), -webkit-backdrop-filter 320ms cubic-bezier(.23, 1, .32, 1); }
-.site-header.is-forward::before { inset: 8px max(24px, calc((100% - 1040px) / 2)); border-color: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--page) 50%, transparent); box-shadow: 0 12px 32px rgb(0 0 0 / 15%); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); }
+.site-header.is-forward::before { inset: 8px max(32px, calc((100% - var(--content)) / 2)); border-color: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--page) 50%, transparent); box-shadow: 0 12px 32px rgb(0 0 0 / 15%); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); }
 .site-header.is-forward .nav-row { padding-inline: max(22px, min(52px, calc((100vw - 1044px) / 2))); }
 .nav-row { position: relative; z-index: 1; display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 24px; transition: padding-inline 340ms cubic-bezier(.23, 1, .32, 1); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--label); font-size: 1rem; font-weight: 650; letter-spacing: -.035em; text-decoration: none; }
@@ -348,3 +348,5 @@ footer { padding-block: 30px 40px; font-size: .94rem; }
 }
 .site-header nav a.github-link:active { transform: scale(.94); }
 .site-header nav a.github-link:focus-visible { outline-offset: 3px; }
+/* Nav links 30% smaller than the .9rem scale above; never below 11px on small screens. */
+.site-header nav a:not(.github-link) { font-size: max(11px, .63rem); }
