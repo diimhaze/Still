@@ -1,6 +1,6 @@
 ## Still 1.0.3
 - Build version code: 4.
-- Revo-style uninstaller: runs the app's own uninstaller with a progress bar, then scans for leftovers in Safe, Moderate or Advanced mode. Registry items and files/folders are reviewed in separate steps, and everything is backed up before it is deleted.
+- New uninstaller: runs the app's own uninstaller with a progress bar, then scans for leftovers in Safe, Moderate or Advanced mode. Registry items and files/folders are reviewed in separate steps, and everything is backed up before it is deleted.
 - Still asks for administrator rights when it starts on Windows. Decline to keep running without the admin-only features.
 - Fix scan totals, exclusions and startup item classification; the updater writes its download to a fresh private temp file.
 - Clean `C:\Windows\Temp` even without administrator rights.

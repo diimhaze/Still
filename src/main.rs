@@ -66,7 +66,7 @@ fn main() -> iced::Result {
         widget::run();
         return Ok(());
     }
-    // Ask for administrator rights at start, as Revo does; the elevated copy takes over.
+    // Ask for administrator rights at start; the elevated copy takes over.
     if sys::elevate_at_start() { return Ok(()); }
     let mut win = window::Settings {
         size: Size::new(1080.0, 720.0),
@@ -347,7 +347,7 @@ struct App {
     u_deleted_here: bool,
 }
 
-/// The steps of the uninstall window, as in Revo Uninstaller.
+/// The steps of the uninstall window.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum UStage { Uninstalling, ChooseMode, Scanning, Registry, Files }
 
@@ -505,7 +505,7 @@ impl App {
                 }), |(result, installed)| Message::URunDone(result, installed));
             }
             Message::URunDone(result, installed) => {
-                // Like Revo: offer the scan modes next. Some uninstallers hand off to another process
+                // Offer the scan modes next. Some uninstallers hand off to another process
                 // and return early, so the user presses Scan once the uninstaller has really finished.
                 self.busy = None;
                 self.u_pick = None;
@@ -572,7 +572,7 @@ impl App {
                 }
             }
             Message::ULeft(left) => {
-                // Registry items first, as in Revo; straight to files and folders if there are none.
+                // Registry items first; straight to files and folders if there are none.
                 self.busy = None;
                 self.u_scanned = true;
                 self.u_msg = format!("{} leftover item{} found.", left.len(), if left.len() == 1 { "" } else { "s" });
@@ -609,7 +609,7 @@ impl App {
                         self.u_left.retain(|_| { let keep = !gone.contains(&index); index += 1; keep });
                         let all_removed = done.removed.iter().all(|ok| *ok);
                         if self.u_stage == UStage::Registry && all_removed {
-                            // As in Revo: once the registry items are gone, move on to files and folders.
+                            // Once the registry items are gone, move on to files and folders.
                             self.u_stage = UStage::Files;
                             self.u_page_msg = format!("Registry items: {}", done.message);
                             self.u_deleted_here = false;
@@ -1177,7 +1177,7 @@ impl App {
             .into()
     }
 
-    /// The uninstall window, one step at a time as in Revo Uninstaller: the app's own uninstaller,
+    /// The uninstall window, one step at a time: the app's own uninstaller,
     /// then a scanning mode, then leftover registry items, then leftover files and folders.
     fn uninstall_window(&self) -> Element<'_, Message> {
         let name = if self.u_name.is_empty() { "the app" } else { self.u_name.as_str() };
@@ -1323,7 +1323,7 @@ impl App {
             row![status, text(counts).size(12).color(secondary())].spacing(12).align_y(Alignment::Center),
         ]
         .spacing(10);
-        // Revo runs as administrator; without it, protected folders such as Windows Prefetch can't be read.
+        // Without administrator rights, protected folders such as Windows Prefetch can't be read.
         let body = if cfg!(windows) && !self.admin && stage == UStage::Files {
             body.push(text("Still isn't running as administrator, so protected folders such as Windows Prefetch weren't checked. Use Open as Administrator in Settings before uninstalling to include them.").size(11).color(tertiary()))
         } else { body };

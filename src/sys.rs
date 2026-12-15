@@ -6,7 +6,7 @@ pub const CAN_ELEVATE: bool = cfg!(windows);
 /// Command-line flag: don't ask for administrator rights at start (set on the elevated copy itself).
 pub const NO_ELEVATE: &str = "--no-elevate";
 
-/// Windows: like Revo Uninstaller, Still asks for administrator rights when it opens, because
+/// Windows: Still asks for administrator rights when it opens, because
 /// app uninstallers, Program Files, HKLM and Windows Prefetch need them. Returns true when an
 /// elevated copy has started and this one should exit. If the prompt is declined, or the copy is
 /// the taskbar widget, already elevated, or opted out (`--no-elevate`, or STILL_NO_ELEVATE set

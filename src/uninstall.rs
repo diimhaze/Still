@@ -1,4 +1,4 @@
-//! App uninstaller in the Revo style: run the app's own uninstaller, then find what it left behind,
+//! App uninstaller: run the app's own uninstaller, then find what it left behind,
 //! back that up, and only then delete it on the supported desktop platforms.
 
 #![cfg_attr(not(windows), allow(dead_code, unused_imports))]
@@ -28,7 +28,7 @@ pub enum Kind {
     RegValue,
 }
 
-/// How widely to look for leftovers, as in Revo Uninstaller. Each mode includes the one before.
+/// How widely to look for leftovers. Each mode includes the one before.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ScanMode {
     /// Only places that belong to the app beyond doubt.
@@ -1206,7 +1206,7 @@ mod tests {
         // Install folder names that would match other products are not used as app names.
         assert!(resembles("audacity", "audacity4") && resembles("greenshot", "greenshot"));
         assert!(!resembles("brave", "application") && !resembles("epicgameslauncher", "launcher"));
-        // Prefetch names, as in Revo's LocalSend result; a dash inside the program name is kept.
+        // Prefetch names, as Windows writes them; a dash inside the program name is kept.
         assert_eq!(prefetch_program("LOCALSEND_APP.EXE-47D19E14"), "localsendapp");
         assert_eq!(prefetch_program("BRAVE-UPDATE.EXE-1A2B3C4D"), "braveupdate");
         assert_eq!(alnum("Foo-Bar 2"), "foobar2");

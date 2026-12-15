@@ -1,9 +1,9 @@
 ## Still 1.0.3 (build 4)
 
 ### New
-- **Revo-style uninstaller.** Uninstall runs the app's own uninstaller with a progress bar, then scans for leftovers in **Safe**, **Moderate** or **Advanced** mode. Registry items and files/folders are reviewed in separate steps with Select All, and everything is backed up before it is deleted.
+- **New uninstaller.** Uninstall runs the app's own uninstaller with a progress bar, then scans for leftovers in **Safe**, **Moderate** or **Advanced** mode. Registry items and files/folders are reviewed in separate steps with Select All, and everything is backed up before it is deleted.
 - Leftover scan finds app folders in AppData, ProgramData, Program Files, LocalLow and Temp, shortcuts, Prefetch traces, registry keys, and entries Windows keeps per program (launch caches, autostart, compatibility records, tray icons, privacy permissions).
-- Still asks for administrator rights when it starts on Windows, as Revo does. Decline to keep running without the admin-only features.
+- Still asks for administrator rights when it starts on Windows. Decline to keep running without the admin-only features.
 - `build.bat`: one-click Windows build.
 
 ### Fixes
