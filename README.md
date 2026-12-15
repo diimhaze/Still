@@ -91,7 +91,7 @@ assets/web/          the website, https://diimhaze.github.io/Still/
   css/ js/ img/      page styles, page script, icon
   background/        animated WebGL background
   motion/            loader and text animations
-.github/workflows/   release.yml builds and publishes releases; pages.yml publishes assets/web
+.github/workflows/   release.yml builds and publishes releases; static.yml publishes assets/web
 build.bat            one-click Windows build
 ```
 
@@ -99,7 +99,7 @@ build.bat            one-click Windows build
 
 The website is plain static files in `assets/web`, with no build step. Preview it with
 `python -m http.server -d assets/web` and open http://localhost:8000. Pushing changes to
-`assets/web` on `main` publishes them through the `pages` workflow.
+`assets/web` on `main` publishes them through the "Deploy static content to Pages" workflow (static.yml).
 
 ---
 
