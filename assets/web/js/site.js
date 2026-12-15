@@ -21,7 +21,7 @@ async function detectDevice() {
   const ua = navigator.userAgent.toLowerCase();
   const platform = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
   if (/android|iphone|ipad|ipod|mobile/.test(ua) || /ipad|iphone|ios/.test(platform) || platform.includes("mac") && navigator.maxTouchPoints > 1) {
-    deviceCopy.textContent = "Still runs on Windows, macOS, and Linux computers. Choose a desktop download below.";
+    deviceCopy.textContent = "still runs on Windows, macOS, and Linux computers. Choose a desktop download below.";
     primary.href = "#downloads";
     primary.textContent = "Choose a desktop download";
     return;
