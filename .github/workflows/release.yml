@@ -1,6 +1,9 @@
 # Builds Still for Windows, macOS (Apple Silicon + Intel) and Linux.
 # Push a tag matching Cargo.toml's version to publish a GitHub Release;
 # the in-app updater picks up the asset for its platform from the latest release.
+# The release is published as soon as Windows and Linux are built; hosted Mac runners are often
+# out of capacity, so each Mac build adds its app to the release whenever it finishes
+# (re-run the failed Mac jobs to add them later).
 name: release
 
 on:
@@ -20,10 +23,6 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, target: x86_64-pc-windows-msvc, asset: Still.exe, test: true }
-          # Both Mac builds use Intel runners: hosted arm64 runners are often out of capacity and
-          # the job is cancelled unstarted. Intel cross-builds arm64 (untested) and tests x64 natively.
-          - { os: macos-15-intel, target: aarch64-apple-darwin, asset: Still-macos-arm64, test: false }
-          - { os: macos-15-intel, target: x86_64-apple-darwin, asset: Still-macos-x64, test: true }
           - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, asset: Still-linux-x64, test: true }
           # The updater looks for this asset on ARM Linux; build it natively.
           - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, asset: Still-linux-arm64, test: true }
@@ -44,9 +43,7 @@ jobs:
           path: dist/*
 
   release:
-    # Publish even if a Mac build failed (hosted Mac runners are often out of capacity). "Re-run
-    # failed jobs" later rebuilds the Mac apps and re-runs this job, which adds them to the release.
-    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -57,10 +54,43 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Require the Windows and Linux apps
-        run: ls dist/Still.exe dist/Still-linux-x64 dist/Still-linux-arm64
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
           body_path: .github/release-notes-${{ github.ref_name }}.md
           overwrite_files: true
+
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Intel runners: arm64 ones are the most often out of capacity. Intel cross-builds
+          # arm64 (untested) and tests x64 natively.
+          - { target: aarch64-apple-darwin, asset: Still-macos-arm64, test: false }
+          - { target: x86_64-apple-darwin, asset: Still-macos-x64, test: true }
+    runs-on: macos-15-intel
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - name: Test, build and package in Rust
+        run: cargo run --release --manifest-path tools/release_packager/Cargo.toml -- release ${{ matrix.target }} ${{ matrix.asset }} ${{ matrix.test }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/*
+      - name: Add the Mac app to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The release job creates the release (with notes); wait up to 20 minutes for it.
+          for i in $(seq 120); do gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && break; sleep 10; done
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber --repo "$GITHUB_REPOSITORY"
