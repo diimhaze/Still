@@ -226,3 +226,95 @@ code { padding: .1em .35em; border-radius: 5px; background: rgb(255 255 255 / 8%
   .mac-pane { min-height: 0; padding: 24px 20px; }
   .credits { grid-template-columns: 1fr; }
 }
+
+/* Larger, more readable site scale */
+:root {
+  --content: 1240px;
+  font-size: clamp(17px, calc(0.34vw + 16px), 21px);
+}
+.wrap { width: min(var(--content), calc(100% - 64px)); }
+.nav-row { min-height: 82px; }
+nav { gap: clamp(20px, 3vw, 38px); }
+nav a { min-height: 48px; font-size: .9rem; }
+.hero {
+  min-height: clamp(780px, calc(100svh - 82px), 1100px);
+  padding: clamp(32px, 5vh, 68px) max(32px, calc((100vw - var(--content)) / 2)) 32px;
+}
+.hero-head { gap: 18px; }
+.hero-head .app-icon { width: 56px; height: 56px; border-radius: 16px; }
+.hero-kicker { font-size: .86rem; }
+.eyebrow { font-size: .8rem; margin-bottom: 16px; }
+.hero-center .lead { max-width: 820px; font-size: clamp(1.3rem, 2.3vw, 1.7rem); }
+.hero-center > .device-copy { max-width: 780px; font-size: .98rem; }
+.hero-center > .release-status { font-size: .86rem; }
+.button { min-height: 54px; padding-inline: 24px; font-size: .96rem; }
+.hero-bottom-note { max-width: 440px; font-size: .92rem; }
+.hero-scroll { min-width: 220px; font-size: .76rem; }
+section { padding: 104px 0; }
+.section-heading { gap: 44px; margin-bottom: 54px; }
+.section-heading h2 { font-size: clamp(3.1rem, 6vw, 5.4rem); }
+.section-heading p { max-width: 650px; font-size: 1.08rem; }
+.steps { gap: 34px; }
+.step { padding-top: 20px; }
+.step-number { font-size: .8rem; margin-bottom: 26px; }
+.step h3 { font-size: 1.14rem; margin-bottom: 10px; }
+.step p { max-width: 380px; font-size: .98rem; }
+#downloads { padding-top: 104px; }
+.download-heading { margin-bottom: 44px; }
+.build { min-height: 104px; padding-block: 22px; }
+.build strong { font-size: 1.12rem; }
+.build small { font-size: .9rem; }
+.build a { min-width: 148px; min-height: 50px; font-size: .9rem; }
+#about .copy { gap: 18px 58px; }
+.copy { max-width: 900px; font-size: 1.08rem; }
+.version { font-size: 1.2rem; }
+.version small { font-size: .9rem; }
+.changelog ul { font-size: 1.02rem; }
+footer { padding-block: 30px 40px; font-size: .94rem; }
+.mac-window { grid-template-columns: 240px 1fr; margin-bottom: 68px; border-radius: 20px; }
+.mac-bar { height: 52px; padding-inline: 20px; }
+.mac-bar i { width: 14px; height: 14px; }
+.mac-tab { min-height: 42px; font-size: .96rem; }
+.mac-side { padding: 16px 12px; }
+.mac-pane { min-height: 360px; padding: 44px clamp(30px, 4vw, 56px); }
+.mac-pane h3 { font-size: clamp(2rem, 3.2vw, 2.6rem); }
+.mac-pane p { max-width: 660px; font-size: 1.04rem; }
+.chips { gap: 10px; margin-bottom: 34px; }
+.chips li { padding: 7px 15px; font-size: .86rem; }
+.mac-button { min-height: 40px; padding-inline: 19px; font-size: .92rem; }
+.person { gap: 20px; padding: 22px; border-radius: 20px; }
+.person img { width: 64px; height: 64px; }
+.person strong { font-size: 1.12rem; }
+.person small { font-size: .9rem; }
+@media (max-width: 760px) {
+  :root { font-size: 17px; }
+  .wrap { width: min(var(--content), calc(100% - 34px)); }
+  .nav-row { min-height: 66px; }
+  .hero { min-height: max(700px, calc(100svh - 66px)); padding: 24px 17px 22px; }
+  .hero-head .app-icon { width: 48px; height: 48px; }
+  .hero-center .lead { font-size: 1.16rem; }
+  section { padding: 72px 0; }
+  .section-heading { gap: 16px; margin-bottom: 34px; }
+  .section-heading h2 { font-size: clamp(2.6rem, 9vw, 3.8rem); }
+  .section-heading p { font-size: 1rem; }
+  .step { padding: 20px 0; }
+  .step h3 { font-size: 1.12rem; }
+  .step p, .copy { font-size: .98rem; }
+  .mac-window { grid-template-columns: 1fr; }
+  .mac-pane { min-height: 0; padding: 28px 22px; }
+  .mac-pane h3 { font-size: 1.8rem; }
+  .mac-pane p { font-size: .98rem; }
+  .build { min-height: 96px; padding: 18px 10px; }
+  .build a { min-width: 132px; }
+  #about .copy { grid-template-columns: 1fr; gap: 0; }
+  .changelog { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 430px) {
+  .wrap { width: calc(100% - 28px); }
+  nav a { font-size: .72rem; }
+  .hero-center h1 { font-size: clamp(6.3rem, 25vw, 9.4rem); }
+  .hero-actions .button { min-height: 50px; }
+  .build { align-items: stretch; }
+  .build a { width: 100%; }
+}
+
