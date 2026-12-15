@@ -318,3 +318,33 @@ footer { padding-block: 30px 40px; font-size: .94rem; }
   .build a { width: 100%; }
 }
 
+/* Compact GitHub icon in the sticky navigation */
+.site-header nav a.github-link {
+  display: inline-flex;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  padding: 0;
+  color: var(--label);
+  line-height: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 180ms ease;
+}
+.site-header nav a.github-link svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+.site-header nav a.github-link:hover {
+  border-color: rgb(255 255 255 / 34%);
+  background: rgb(255 255 255 / 10%);
+  color: var(--label);
+}
+.site-header nav a.github-link:active { transform: scale(.94); }
+.site-header nav a.github-link:focus-visible { outline-offset: 3px; }
