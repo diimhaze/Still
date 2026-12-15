@@ -80,6 +80,27 @@ asks. To skip the prompt while developing, set `STILL_NO_ELEVATE=1` or pass `--n
 
 `assets/render-icon.ps1` regenerates `Still.png` / `Still.ico` from the vector icon (Windows).
 
+## Project structure
+
+```
+src/                 the app (Rust, iced): one file per page or subsystem
+tools/               release_packager, used by the release workflow
+assets/              app icon (Still.svg / .png / .ico) and render-icon.ps1
+assets/web/          the website, https://diimhaze.github.io/Still/
+  index.html
+  css/ js/ img/      page styles, page script, icon
+  background/        animated WebGL background
+  motion/            loader and text animations
+.github/workflows/   release.yml builds and publishes releases; pages.yml publishes assets/web
+build.bat            one-click Windows build
+```
+
+## Website
+
+The website is plain static files in `assets/web`, with no build step. Preview it with
+`python -m http.server -d assets/web` and open http://localhost:8000. Pushing changes to
+`assets/web` on `main` publishes them through the `pages` workflow.
+
 ---
 
 <sub>Keywords: PC cleaner, system cleaner, disk cleanup, junk file remover, duplicate file finder, app uninstaller, startup manager, system monitor, taskbar widget, CCleaner alternative, free, open source, Windows, macOS, Linux, Rust.</sub>

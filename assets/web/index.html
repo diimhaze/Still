@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" class="loader-active">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Still is a free, open-source system cleaner for Windows, macOS and Linux. Junk and cache cleanup, duplicate finder, app uninstaller, startup manager and live monitor.">
+  <meta name="theme-color" content="#04050a">
+  <meta property="og:title" content="Still — a quieter, cleaner computer">
+  <meta property="og:description" content="Fast, careful system cleaner for Windows, macOS and Linux. Native Rust, open source.">
+  <meta property="og:image" content="https://diimhaze.github.io/Still/img/icon.png">
+  <link rel="canonical" href="https://diimhaze.github.io/Still/">
+  <link rel="icon" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <script type="importmap">
+    {"imports":{"#entry":"./background/bridge.js"}}
+  </script>
+  <title>Still — a quieter, cleaner computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="motion/loader.css">
+  <noscript><style>
+    html.loader-active, html.loader-active body { overflow: auto; overscroll-behavior: auto; }
+    .page-wrapper:not([data-loader="done"]) { height: auto; overflow: visible; background: transparent; }
+    .page-wrapper:not([data-loader="done"]) .page-container { opacity: 1; pointer-events: auto; }
+    .loader-wrapper, #background { display: none; }
+  </style></noscript>
+</head>
+<body>
+<div class="page-wrapper" data-loader="loading">
+  <canvas class="hero-field" id="background" aria-hidden="true"></canvas>
+  <div class="loader-wrapper" role="status" aria-label="Loading">0</div>
+  <div class="page-container">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="Still home">Still</a>
+      <nav aria-label="Main navigation">
+        <a href="#modes">Modes</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#changes">Changelog</a>
+        <a class="github-link" href="https://github.com/diimhaze/Still">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero" data-hero>
+      <div class="hero-head">
+        <img class="app-icon" data-hero-mark src="img/icon.png" alt="Still app icon" width="94" height="94">
+        <div class="hero-head-copy">
+          <p class="eyebrow">Still · system cleaner</p>
+          <p class="hero-kicker">Windows / macOS / Linux</p>
+        </div>
+      </div>
+      <div class="hero-center">
+        <h1 data-reveal="title">Still</h1>
+        <p class="lead" data-reveal="paragraph" data-hero-copy>A quieter, cleaner computer. Fast, careful, and free.</p>
+        <div class="hero-actions">
+          <a class="button" id="primary-download" href="#downloads">Choose a download</a>
+          <a class="button button-secondary" href="#downloads">See all platforms</a>
+        </div>
+        <p id="device-copy" class="device-copy">Clean junk and caches, find duplicates, uninstall apps with their leftovers, and watch your system live.</p>
+        <p class="release-status" id="release-status" role="status" aria-live="polite">Downloads are served from GitHub Releases.</p>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-bottom-note" data-reveal="paragraph">Native Rust. Open source. Nothing deleted until you say so.</p>
+        <div class="hero-scroll" data-hero-indicator><span>(Scroll to discover)</span><span>/01</span></div>
+      </div>
+    </div>
+
+    <section id="modes">
+      <div class="section-heading">
+        <p class="eyebrow">/02 · Modes</p>
+        <h2 data-reveal="title">Clean with care.</h2>
+        <p data-reveal="paragraph">Pick how deep to go. Every scan is read-only, and every deletion waits for your confirmation.</p>
+      </div>
+      <div class="mac-window">
+        <div class="mac-bar" aria-hidden="true"><i></i><i></i><i></i><span>Still</span></div>
+        <div class="mac-side" role="tablist" aria-label="Cleanup modes">
+          <small>Cleanup</small>
+          <button class="mac-tab" role="tab" aria-selected="true" aria-controls="m-quick" id="t-quick" style="--dot:#30d158">Quick Clean</button>
+          <button class="mac-tab" role="tab" aria-selected="false" aria-controls="m-deep" id="t-deep" tabindex="-1" style="--dot:#0a84ff">Deep Clean</button>
+          <button class="mac-tab" role="tab" aria-selected="false" aria-controls="m-purge" id="t-purge" tabindex="-1" style="--dot:#ff453a">Full Purge</button>
+          <button class="mac-tab" role="tab" aria-selected="false" aria-controls="m-privacy" id="t-privacy" tabindex="-1" style="--dot:#bf5af2">Privacy Cleanup</button>
+          <button class="mac-tab" role="tab" aria-selected="false" aria-controls="m-scan" id="t-scan" tabindex="-1" style="--dot:#8e8e93">Scan Only</button>
+        </div>
+        <div class="mac-pane" role="tabpanel" id="m-quick" aria-labelledby="t-quick">
+          <h3>Quick Clean</h3>
+          <p>The everyday sweep. Clears the clutter that piles up on its own.</p>
+          <ul class="chips"><li>Temporary files</li><li>Browser caches</li><li>Shader caches</li><li>App caches</li></ul>
+          <span class="mac-button">Scan</span>
+        </div>
+        <div class="mac-pane" role="tabpanel" id="m-deep" aria-labelledby="t-deep" hidden>
+          <h3>Deep Clean</h3>
+          <p>Everything in Quick Clean, plus developer caches and project build outputs for review. On Windows with admin rights, DISM component cleanup too.</p>
+          <ul class="chips"><li>Developer caches</li><li>Rust / Node / Python builds</li><li>Crash reports</li><li>DISM cleanup</li></ul>
+          <span class="mac-button">Scan</span>
+        </div>
+        <div class="mac-pane" role="tabpanel" id="m-purge" aria-labelledby="t-purge" hidden>
+          <h3>Full Purge</h3>
+          <p>Adds personal folders and, on Windows, app uninstalls via WinGet, Store apps and old user profiles. All unchecked by default. Type <code>PURGE</code> to continue.</p>
+          <ul class="chips"><li>Personal folders</li><li>WinGet uninstalls</li><li>Store apps</li><li>Old profiles</li></ul>
+          <span class="mac-button danger">Type PURGE</span>
+        </div>
+        <div class="mac-pane" role="tabpanel" id="m-privacy" aria-labelledby="t-privacy" hidden>
+          <h3>Privacy Cleanup</h3>
+          <p>Recent-file lists and browser site data. Close your browsers first.</p>
+          <ul class="chips"><li>Recent files</li><li>Cookies</li><li>Local storage</li></ul>
+          <span class="mac-button">Scan</span>
+        </div>
+        <div class="mac-pane" role="tabpanel" id="m-scan" aria-labelledby="t-scan" hidden>
+          <h3>Scan Only</h3>
+          <p>Scans everything with deletion turned off. See what is there, change nothing.</p>
+          <ul class="chips"><li>Read-only</li><li>Every category</li></ul>
+          <span class="mac-button">Scan</span>
+        </div>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3 data-reveal="services">Pick a mode</h3>
+          <p data-reveal="paragraph">From a quick sweep to a full purge. Scans never change anything.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3 data-reveal="services">Review the results</h3>
+          <p data-reveal="paragraph">See every item and its size. Untick anything you want to keep.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3 data-reveal="services">Clean with confirmation</h3>
+          <p data-reveal="paragraph">Still re-verifies each path right before deleting and logs every run.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-heading">
+        <p class="eyebrow">/03 · Tools</p>
+        <h2 data-reveal="title">More than a cleaner.</h2>
+        <p data-reveal="paragraph">Optional local AI through Ollama suggests what to remove. Without it, built-in rules decide. Nothing leaves your machine.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="step-number">DUPLICATES</span><h3 data-reveal="services">Duplicate Finder</h3><p data-reveal="paragraph">Exact matches with blake3. Always keeps one copy.</p></article>
+        <article class="step"><span class="step-number">STORAGE</span><h3 data-reveal="services">Large Files</h3><p data-reveal="paragraph">Files over 100 MB, a folder size browser and saved scan comparisons.</p></article>
+        <article class="step"><span class="step-number">APPS</span><h3 data-reveal="services">App Uninstaller</h3><p data-reveal="paragraph">Removes apps, then lets you review likely leftovers.</p></article>
+        <article class="step"><span class="step-number">LIVE</span><h3 data-reveal="services">Monitor</h3><p data-reveal="paragraph">CPU per core, memory, disk, network and GPU, with temperatures.</p></article>
+        <article class="step"><span class="step-number">BOOT</span><h3 data-reveal="services">Startup Items</h3><p data-reveal="paragraph">See and toggle what launches with your computer. Reversible.</p></article>
+        <article class="step"><span class="step-number">TASKBAR</span><h3 data-reveal="services">Widget</h3><p data-reveal="paragraph">CPU, memory, disk and network speed on the Windows taskbar.</p></article>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="download-heading">
+        <div class="section-heading">
+          <p class="eyebrow">/04 · Downloads</p>
+          <h2 data-reveal="title">Choose your build.</h2>
+          <p data-reveal="paragraph">Windows, Linux, and macOS for both Apple silicon and Intel. The app updates itself from GitHub Releases.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="build"><div><strong>Windows</strong><small>64-bit · portable executable</small></div><a data-asset="Still.exe" href="https://github.com/diimhaze/Still/releases/latest/download/Still.exe">Download EXE</a></article>
+        <article class="build"><div><strong>macOS · Apple silicon</strong><small>ARM64 · zipped app bundle</small></div><a data-asset="Still-macos-arm64.app.zip" href="https://github.com/diimhaze/Still/releases/latest/download/Still-macos-arm64.app.zip">Download ZIP</a></article>
+        <article class="build"><div><strong>macOS · Intel</strong><small>x86_64 · zipped app bundle</small></div><a data-asset="Still-macos-x64.app.zip" href="https://github.com/diimhaze/Still/releases/latest/download/Still-macos-x64.app.zip">Download ZIP</a></article>
+        <article class="build"><div><strong>Linux</strong><small>x86_64 binary</small></div><a data-asset="Still-linux-x64" href="https://github.com/diimhaze/Still/releases/latest/download/Still-linux-x64">Download</a></article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <p class="eyebrow">/05 · Safety</p>
+        <h2 data-reveal="title">Careful by design.</h2>
+      </div>
+      <div class="copy">
+        <p data-reveal="paragraph"><strong>Read-only scans.</strong> File deletion, app removal and leftover cleanup all require explicit confirmation. Cleaned files are deleted permanently, not sent to the Trash.</p>
+        <p data-reveal="paragraph"><strong>Never the wrong file.</strong> Still never follows symlinks or junctions, skips cloud-only files and anything modified in the last 10 minutes, and never touches drive roots or network paths.</p>
+        <p data-reveal="paragraph"><strong>Logged.</strong> Every run is written to <code>%LOCALAPPDATA%\StillCleanup\Logs</code>, <code>~/Library/Logs/Still</code> or <code>~/.local/state/still/logs</code>.</p>
+        <p data-reveal="paragraph"><strong>macOS first launch:</strong> the app is not notarized. Right-click <em>Still.app</em> and choose <em>Open</em>, or run <code>xattr -dr com.apple.quarantine /Applications/Still.app</code>.</p>
+      </div>
+    </section>
+
+    <section id="changes">
+      <div class="section-heading">
+        <p class="eyebrow">/06 · Changelog</p>
+        <h2 data-reveal="title">What’s new.</h2>
+      </div>
+      <div class="changelog">
+        <p class="version">v1.0.3<small>Version code 4 · upcoming</small></p>
+        <ul>
+          <li>macOS-style traffic lights and the standard window controls are now mutually exclusive.</li>
+        </ul>
+        <p class="version">v1.0.1 – 1.0.2<small>Version codes 2 – 3</small></p>
+        <ul>
+          <li>Integrated Windows and Linux title bars, with optional macOS-style traffic lights.</li>
+          <li>Review-only cleanup for developer caches across Rust, Node, Python, Swift, .NET, Gradle and more.</li>
+          <li>Ollama model storage management and saved disk-space scan comparisons.</li>
+          <li>App removal and reversible startup controls on macOS and Linux.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="credits">
+      <div class="section-heading">
+        <p class="eyebrow">/07 · Credits</p>
+        <h2 data-reveal="title">Made by people.</h2>
+      </div>
+      <div class="credits">
+        <a class="person" href="https://github.com/diimhaze"><img src="https://github.com/diimhaze.png?size=112" alt="" width="56" height="56" loading="lazy"><span><strong>night</strong><small>Creator · @diimhaze</small></span></a>
+        <a class="person" href="https://github.com/0xsynix"><img src="https://github.com/0xsynix.png?size=112" alt="" width="56" height="56" loading="lazy"><span><strong>0xsynix</strong><small>Contributor · @0xsynix</small></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Still is free and open source.</span>
+      <span class="footer-links">
+        <a href="https://github.com/diimhaze/Still/releases">Releases</a>
+        <a href="https://github.com/diimhaze/Still/issues">Issues</a>
+        <a href="https://github.com/diimhaze/Still">GitHub</a>
+      </span>
+    </div>
+  </footer>
+  </div>
+  <script src="js/site.js"></script>
+  <script type="module" src="motion/bootstrap.js"></script>
+</div>
+</body>
+</html>
