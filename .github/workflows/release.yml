@@ -20,8 +20,10 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, target: x86_64-pc-windows-msvc, asset: Still.exe, test: true }
-          - { os: macos-latest, target: aarch64-apple-darwin, asset: Still-macos-arm64, test: true }
-          - { os: macos-latest, target: x86_64-apple-darwin, asset: Still-macos-x64, test: false }
+          # Both Mac builds use Intel runners: hosted arm64 runners are often out of capacity and
+          # the job is cancelled unstarted. Intel cross-builds arm64 (untested) and tests x64 natively.
+          - { os: macos-15-intel, target: aarch64-apple-darwin, asset: Still-macos-arm64, test: false }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, asset: Still-macos-x64, test: true }
           - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, asset: Still-linux-x64, test: true }
           # The updater looks for this asset on ARM Linux; build it natively.
           - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, asset: Still-linux-arm64, test: true }
