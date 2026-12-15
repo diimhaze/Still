@@ -9,11 +9,16 @@ const primary = document.getElementById("primary-download");
 const deviceCopy = document.getElementById("device-copy");
 const status = document.getElementById("release-status");
 const releaseURL = "https://github.com/diimhaze/Still/releases/latest/download/";
+const releasesPage = "https://github.com/diimhaze/Still/releases";
+// Downloads the latest release lacks (Mac builds can be attached after it is published):
+// those link to the releases page, where the previous version still has them, not to a 404.
+let missing = new Set();
+const assetURL = (asset) => missing.has(asset) ? releasesPage : releaseURL + asset;
 
 function selectBuild(build) {
   deviceCopy.textContent = build.copy;
   primary.textContent = build.label;
-  primary.href = build.asset ? releaseURL + build.asset : "#downloads";
+  primary.href = build.asset ? assetURL(build.asset) : "#downloads";
   primary.setAttribute("aria-label", build.label);
 }
 
@@ -49,6 +54,11 @@ async function loadRelease() {
     if (!response.ok) throw new Error("release unavailable");
     const release = await response.json();
     status.textContent = `${release.tag_name} is the latest release.`;
+    const have = new Set(release.assets.map((a) => a.name));
+    const links = [...document.querySelectorAll("a[data-asset]")];
+    missing = new Set(links.map((a) => a.dataset.asset).filter((name) => !have.has(name)));
+    for (const link of links) link.href = assetURL(link.dataset.asset);
+    if (primary.href.startsWith(releaseURL)) primary.href = assetURL(primary.href.slice(releaseURL.length));
   } catch (_) {
     status.textContent = "Release details are temporarily unavailable. Downloads remain available from GitHub.";
   }
